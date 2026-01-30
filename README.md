@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Seismic Landing Page
+
+A responsive landing page for an international shipping and shopping service targeting Nigerian customers. Built with Next.js and Tailwind CSS.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Animations:** Framer Motion
+- **Fonts:** Geist Sans & Geist Mono (via `next/font`)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── globals.css        # Global styles and Tailwind config
+│   ├── layout.tsx         # Root layout with metadata and fonts
+│   └── page.tsx           # Main page composing all sections
+├── components/
+│   ├── Navbar.tsx                  # Fixed navbar with mobile slide-in menu
+│   ├── Hero.tsx                    # Hero section with animated product cards
+│   ├── PopularStores.tsx           # Store logos grid
+│   ├── HowItWorks.tsx              # Step-by-step process with SVG connectors
+│   ├── Platformhighlights.tsx      # Feature cards grid
+│   ├── Builtforsectionprecise.tsx  # Target audience cards
+│   ├── WhyChooseUs.tsx             # Trust indicators row
+│   ├── Faq.tsx                     # FAQ section with contact link
+│   ├── Startshippingsection.tsx    # CTA section with image grid
+│   └── Footer.jsx                  # Footer with navigation and copyright
+public/
+└── images/                # All static images (hero, stores, features, etc.)
+```
 
-## Learn More
+## Dependencies
 
-To learn more about Next.js, take a look at the following resources:
+| Package | Purpose |
+|---|---|
+| `next` | React framework with SSR and file-based routing |
+| `react` / `react-dom` | UI library |
+| `framer-motion` | Animations (hero card floating, text stagger) |
+| `tailwindcss` | Utility-first CSS |
+| `@tailwindcss/postcss` | PostCSS integration for Tailwind |
+| `typescript` | Type safety |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Mobile Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Navbar:** Slide-in panel from the right with close button, underline hover effects on links
+- **Hero:** Auto-sliding card carousel with dot indicators (3-second interval)
+- **All sections:** Responsive layouts using Tailwind breakpoints (`sm`, `md`, `lg`)
+- **Store grid:** 2 columns on mobile, 3 on tablet, 4 on desktop
+- **Feature cards:** Single column on mobile, 2 on tablet, 3 on desktop
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
